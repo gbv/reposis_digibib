@@ -5,9 +5,9 @@
   <label xml:lang="de" text="Dateibereichtyp" />
   <label xml:lang="en" text="Type of file area" />
   <categories>
-    <category ID="external_store_s3">
-      <label xml:lang="de" text="S3 Store" />
-      <label xml:lang="en" text="S3 Store" />
+    <category ID="external_store">
+      <label xml:lang="de" text="Externer Speicher" />
+      <label xml:lang="en" text="External Store" />
     </category>
     <category ID="extension">
       <label xml:lang="de" text="Erweiterung" />

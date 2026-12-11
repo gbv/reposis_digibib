@@ -69,7 +69,7 @@
                 </xsl:if>
               </xsl:if>
               <!-- START digibib adaptions -->
-              <xsl:for-each select="mycoreobject/structure/derobjects/derobject[(key('rights', @xlink:href)/@read and not(classification[@classid='derivate_types' and @categid='external_store_s3'])) or key('rights', @xlink:href)/@write]">
+              <xsl:for-each select="mycoreobject/structure/derobjects/derobject[not(classification[@classid='derivate_types'][@categid='external_store' or starts-with(@categid, 'external_store_')])][key('rights', @xlink:href)/@read or key('rights', @xlink:href)/@write]">
               <!-- END digibib adaptions -->
                 <xsl:variable name="derId" select="@xlink:href" />
                 <xsl:variable name="derivateXML" select="document(concat('mcrobject:',$derId))" />
