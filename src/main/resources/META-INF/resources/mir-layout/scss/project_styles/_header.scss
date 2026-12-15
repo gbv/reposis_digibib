@@ -59,8 +59,6 @@
   .maintenance {
     position: relative;
     z-index: 1040;
-    font-size: .875rem;
-    background-color: $warning;
     &__content.alert {
       max-width: 120rem;
       margin: 0 auto;
