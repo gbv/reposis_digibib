@@ -1,15 +1,15 @@
 function initializeFixedHeader() {
-    const header = document.querySelector("header");
-    if (!header) {
-        return;
-    }
-    const observer = new ResizeObserver(([entry]) => {
-        document.documentElement.style.setProperty(
-            "--header-height",
-            `${entry.contentRect.height}px`
-        );
-    });
-    observer.observe(header);
+  const header = document.querySelector("header");
+  if (!header) {
+    return;
+  }
+  const observer = new ResizeObserver(([entry]) => {
+    document.documentElement.style.setProperty(
+      "--header-height",
+      `${entry.contentRect.height}px`
+    );
+  });
+  observer.observe(header);
 }
 
 function replaceMaskedEmails() {
@@ -50,9 +50,9 @@ function init() {
 
 document.addEventListener("DOMContentLoaded", init);
 
-$(document).ready(function() {
+$(document).ready(function () {
 
-  if(typeof enginesItem !== "undefined") {
+  if (typeof enginesItem !== "undefined") {
     enginesItem["digibib_subject"] = {
       engine: new Bloodhound({
         datumTokenizer: Bloodhound.tokenizers.whitespace,
@@ -70,10 +70,10 @@ $(document).ready(function() {
             return result;
           }, prepare: function (query, settings) {
             const param = "fq=%2BobjectType:\"mods\"" +
-                "&fq=%2Bmods.genre:module_manual" +
-                "&version=4.5&rows=0&wt=json" +
-                "&facet.field=digibib.mods.subject.string" +
-                "&q=%2Bdigibib.mods.subject.string:*" + query + "*";
+              "&fq=%2Bmods.genre:module_manual" +
+              "&version=4.5&rows=0&wt=json" +
+              "&facet.field=digibib.mods.subject.string" +
+              "&q=%2Bdigibib.mods.subject.string:*" + query + "*";
 
             settings.url = settings.url.replace("%QUERY", param);
             return settings;
@@ -96,20 +96,20 @@ $(document).ready(function() {
   });
 
   // open search bar
-  $( ".js-search-toggler" ).click(function() {
-    $( ".searchfield_box" ).addClass('open');
+  $(".js-search-toggler").click(function () {
+    $(".searchfield_box").addClass('open');
   });
   // close searchbar
   // listen to all clicks
-  $(document).click(function(event) {
+  $(document).click(function (event) {
     var $click = $(event.target);
     // search bar is visible AND
     // clicked element is not inside of the search bar AND
     // clicked element is not the toggle itself
-    if( $('.searchfield_box').hasClass("open") &&
-        !$click.closest('.js-leo-searchbar').length &&
-        !$click.closest('.js-search-toggler').length ) {
-      $( ".searchfield_box" ).removeClass('open');
+    if ($('.searchfield_box').hasClass("open") &&
+      !$click.closest('.js-leo-searchbar').length &&
+      !$click.closest('.js-search-toggler').length) {
+      $(".searchfield_box").removeClass('open');
     }
   });
 
