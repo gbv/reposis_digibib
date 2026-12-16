@@ -7,12 +7,12 @@
 // no (xl) media query necessary (desktop first)
 
   body {
+    padding-top: var(--header-height, 0px);
     > header {
       position: fixed;
+      top: 0;
       display: block;
       width: 100%;
-      height: $menuHeight;
-      height: $menuMainHeight;  // for maintenance banner only
       background-color: #fff;
       box-shadow: 0 3px 6px rgba(0,0,0,.2);
       z-index: 1030;
@@ -56,11 +56,14 @@
   #options_nav_box {
     flex: 1 1 auto;
   }
-  
+
   .maintenance {
-    font-size: 0.8rem;
-    padding-left: 50px;
-    padding-right: 50px;
+    position: relative;
+    z-index: 1040;
+    &__content.alert {
+      margin: 0 auto;
+      padding: .5rem 1.25rem;
+    }
   }
 
 // Large devices (desktops) and below: <= 1200px
@@ -87,9 +90,6 @@
       }
     }
   }
-  header {
-    position: static;
-  }
 }
 
 // Small devices (landscape phones) and below: <= 768px
@@ -100,6 +100,12 @@
 // Extra small devices (portrait phones): <= 576px
 @include media-breakpoint-down(xs) {
   // add/overwrite styles for responsive level xs
+  .maintenance {
+    font-size: .8125rem;
+    &__content.alert {
+      padding: .5rem 1rem;
+    }
+  }
   #project_logo_box {
     position: relative;
     left: auto;
