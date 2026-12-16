@@ -7,8 +7,9 @@
 // no (xl) media query necessary (desktop first)
 
   body {
+    padding-top: var(--header-height, 0px);
     > header {
-      position: sticky;
+      position: fixed;
       top: 0;
       display: block;
       width: 100%;

@@ -29,7 +29,25 @@ function ignoreEmptyFieldsOnSubmit(event) {
   }, 0);
 }
 
+function initializeFixedHeader() {
+    const header = document.querySelector("header");
+
+    if (!header) {
+        return;
+    }
+
+    const observer = new ResizeObserver(([entry]) => {
+        document.documentElement.style.setProperty(
+            "--header-height",
+            `${entry.contentRect.height}px`
+        );
+    });
+
+    observer.observe(header);
+}
+
 function init() {
+  initializeFixedHeader();
   replaceMaskedEmails();
 }
 
