@@ -95,8 +95,8 @@ const props = withDefaults(
   {
     showModal: false,
     contactRequest: undefined,
-    contactInfos: () => null,
-    contactAttempts: () => null,
+    contactInfos: null,
+    contactAttempts: null,
   }
 );
 const emit = defineEmits(['close', 'forwarded']);

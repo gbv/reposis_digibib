@@ -2,31 +2,27 @@
   "name": "contact-request-manager",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint"
+    "serve": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "lint": "eslint ."
   },
   "dependencies": {
-    "axios": "^0.27.2",
-    "core-js": "^3.6.5",
-    "moment": "^2.30.1",
-    "uuid": "^10.0.0",
-    "vue": "^3.0.0",
-    "vue-i18n": "^9.13.1"
+    "axios": "^1.22.0",
+    "moment": "^2.31.0",
+    "uuid": "^14.0.3",
+    "vue": "^3.5.47",
+    "vue-i18n": "^11.5.2"
   },
   "devDependencies": {
-    "@babel/core": "^7.0.0",
-    "@typescript-eslint/eslint-plugin": "^5.4.0",
-    "@typescript-eslint/parser": "^5.4.0",
-    "@vue/cli-plugin-eslint": "~5.0.8",
-    "@vue/cli-plugin-router": "~5.0.8",
-    "@vue/cli-plugin-typescript": "~5.0.8",
-    "@vue/cli-service": "~5.0.8",
-    "@vue/compiler-sfc": "^3.0.0",
-    "@vue/eslint-config-typescript": "^9.1.0",
-    "eslint": "^8.23.0",
-    "eslint-plugin-vue": "^8.0.3",
-    "typescript": "~4.5.5"
+    "@eslint/js": "^10.0.1",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.4",
+    "vue-tsc": "^3.4.3"
   }
 }

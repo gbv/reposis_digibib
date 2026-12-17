@@ -196,7 +196,7 @@ class ContactRequestService {
 
 export default new ContactRequestService();
 
-export {
+export type {
   CreateContactAttemptDto,
   PaginatedContactRequests,
 };

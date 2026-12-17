@@ -69,14 +69,14 @@ const fetch = async () => {
 };
 onMounted(async () => {
   let authError = false;
-  if (process.env.NODE_ENV === 'development') {
-    axios.defaults.headers.common.Authorization = `Basic ${process.env.VUE_APP_API_TOKEN}`;
+  if (import.meta.env.DEV) {
+    axios.defaults.headers.common.Authorization = `Basic ${import.meta.env.VITE_API_TOKEN}`;
   } else {
     try {
       const jwtResponse = await axios.get('rsc/jwt');
       const jwtToken = jwtResponse.data.access_token;
       axios.defaults.headers.common.Authorization = `Bearer ${jwtToken}`;
-    } catch (error) {
+    } catch {
       authError = true;
     }
   }
