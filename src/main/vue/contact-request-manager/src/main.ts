@@ -3,7 +3,7 @@ import { createI18n } from 'vue-i18n';
 import axios from 'axios';
 import ContactManager from './App.vue';
 
-if (process.env.NODE_ENV === 'development') {
+if (import.meta.env.DEV) {
   axios.defaults.baseURL = 'http://134.169.20.124:8291/mir/';
 } else {
   // eslint-disable-next-line
