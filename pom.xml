@@ -15,7 +15,7 @@
     <MCR.AppName>digibib</MCR.AppName>
     <cage.version>1.0</cage.version>
     <java.target.version>21</java.target.version>
-    <node.version>v16.19.1</node.version>
+    <node.version>v22.22.2</node.version>
     <sun.mail.version>2.0.1</sun.mail.version>
     <yarn.version>v1.22.19</yarn.version>
   </properties>
