@@ -13,10 +13,10 @@
   <version>2024.06-SNAPSHOT</version>
   <properties>
     <MCR.AppName>digibib</MCR.AppName>
+    <angus.dsn.version>2.0.3</angus.dsn.version>
     <cage.version>1.0</cage.version>
     <java.target.version>21</java.target.version>
     <node.version>v22.22.2</node.version>
-    <sun.mail.version>2.0.1</sun.mail.version>
     <yarn.version>v1.22.19</yarn.version>
   </properties>
   <build>
@@ -32,8 +32,10 @@
               <exclude>org.glassfish.jersey.ext:*</exclude>
               <exclude>org.apache.httpcomponents:*</exclude>
               <exclude>org.apache.pdfbox:*</exclude>
-              <exclude>com.sun.mail:smtp</exclude>
-              <exclude>com.sun.mail:mailapi</exclude>
+              <exclude>jakarta.activation:*</exclude>
+              <exclude>jakarta.mail:*</exclude>
+              <exclude>org.eclipse.angus:angus-activation</exclude>
+              <exclude>org.eclipse.angus:angus-mail</exclude>
             </excludes>
           </artifactSet>
           <filters>
@@ -161,15 +163,9 @@
       <scope>compile</scope>
     </dependency>
     <dependency>
-      <groupId>com.sun.mail</groupId>
+      <groupId>org.eclipse.angus</groupId>
       <artifactId>dsn</artifactId>
-      <version>${sun.mail.version}</version>
-      <scope>compile</scope>
-    </dependency>
-    <dependency>
-      <groupId>com.sun.mail</groupId>
-      <artifactId>jakarta.mail</artifactId>
-      <version>${sun.mail.version}</version>
+      <version>${angus.dsn.version}</version>
       <scope>compile</scope>
     </dependency>
     <dependency>
@@ -204,6 +200,11 @@
       <groupId>jakarta.annotation</groupId>
       <artifactId>jakarta.annotation-api</artifactId>
       <!-- provided by mir-module > mycore-acl -->
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.mail</groupId>
+      <artifactId>jakarta.mail-api</artifactId>
       <scope>provided</scope>
     </dependency>
     <dependency>

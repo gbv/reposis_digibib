@@ -28,9 +28,8 @@ import java.util.UUID;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.eclipse.angus.mail.dsn.MultipartReport;
 import org.mycore.common.config.MCRConfiguration2;
-
-import com.sun.mail.dsn.MultipartReport;
 
 import de.vzg.reposis.digibib.contactrequest.ContactRequestConstants;
 import de.vzg.reposis.digibib.contactrequest.dto.ContactAttemptDto;
