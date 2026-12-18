@@ -948,6 +948,8 @@
       <xsl:value-of select="concat(' [', $genreName, ']')" />
     </xsl:if>
     <xsl:value-of select="'. '" />
+    <!-- START adaption (TUBS-179) -->
+    <!--
     <xsl:choose>
       <xsl:when test="$mods/mods:identifier[@type='doi']">
         <xsl:value-of select="$mods/mods:identifier[@type='doi']" />
@@ -959,6 +961,20 @@
         <xsl:value-of select="$mods/mods:location/mods:url[@access='raw object']" />
       </xsl:when>
     </xsl:choose>
+    -->
+    <xsl:for-each select="$mods/mods:identifier[@type='isbn']">
+      <xsl:value-of select="concat('ISBN: ', ., '. ')" />
+    </xsl:for-each>
+    <xsl:variable name="doi" select="string($mods/mods:identifier[@type='doi'])" />
+    <xsl:variable name="url" select="string($mods/mods:location/mods:url[@access='raw object'])" />
+    <xsl:value-of select="$doi" />
+    <xsl:if test="string-length($url) &gt; 0 and not(string-length($doi) &gt; 0 and substring($url, string-length($url) - string-length($doi) + 1) = $doi)">
+      <xsl:if test="string-length($doi) &gt; 0">
+        <xsl:text>. </xsl:text>
+      </xsl:if>
+      <xsl:value-of select="$url" />
+    </xsl:if>
+    <!-- END adaption (TUBS-179) -->
   </xsl:template>
   <!-- END digibib adaptions -->
 
